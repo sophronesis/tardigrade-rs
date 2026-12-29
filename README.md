@@ -49,8 +49,8 @@ An answer says when something was left out:
 - turns that ran right after a safeguards flag, up to the user's next message: they get the session that reads
   them flagged too (`skippedFlagged`). `includeFlagged: true` brings them back
 
-The TypeScript version does the same since its commits of 2026-12-29, which are not on GitHub yet. That is the state
-all numbers and comparisons here are about.
+The TypeScript version does the same. All numbers and comparisons here are about its state of 2026-12-29,
+[`cf4beb7`](https://github.com/sophronesis/opencode-tardigrade/commit/cf4beb7).
 
 ## Where the time went
 
