@@ -1,0 +1,247 @@
+[
+  {
+    "name": "sessions_list",
+    "description": "List past opencode, Claude Code and claude.ai sessions and memories (all projects) from the raw session log, newest first, with sessionId, source, date, title, directory, turnCount and a first-user-turn preview. Filter by fromDate/toDate/directory/source, paginate with cursor and limit, order 'asc' for chronological. Your own session is left out while all of it is still in your context, and so are sessions that only hold turns run right after a safeguards flag (skippedFlagged).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fromDate": {
+          "type": "string",
+          "description": "inclusive lower bound, YYYY/MM/DD[ HH:MM] prefix comparison (local time)"
+        },
+        "toDate": {
+          "type": "string",
+          "description": "inclusive upper bound, YYYY/MM/DD[ HH:MM] prefix comparison (local time)"
+        },
+        "directory": {
+          "type": "string",
+          "description": "substring of the session's working directory, e.g. a project name"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "opencode",
+            "claude",
+            "archive",
+            "web",
+            "claude-memory",
+            "web-memory",
+            "shell/zsh"
+          ],
+          "description": "opencode, claude (live Claude Code transcripts), archive (older Claude Code conversations from backups; agent 'prompt-history' = only the user's prompts survived), web (claude.ai chats from the data export, directory 'claude.ai'), claude-memory (Claude Code auto-memory files, one session per file, one turn per version, '[deleted]' when removed; agent = memory type), web-memory (claude.ai's memory, one turn per export that changed it) or shell/zsh (commands the user typed in zsh, one session per day, cwd and exit code under the command where known, credentials redacted; needs this filter, they rarely rank next to session text)"
+        },
+        "includeSubagents": {
+          "type": "boolean",
+          "description": "also include subagent (child) sessions; default false"
+        },
+        "includeCurrentSession": {
+          "type": "boolean",
+          "description": "default false: the turns of your own session that are still in your context (since its last compaction) are left out"
+        },
+        "includeFlagged": {
+          "type": "boolean",
+          "description": "default false: the turns that ran right after a safeguards flag are left out (the flag, and the run that continued the thread on another model, up to the user's next message): they repeat what got flagged and get the session reading them flagged too. Only when the user asks for exactly those turns"
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sessions_search",
+    "description": "Full-text search across the verbatim log of all past opencode, Claude Code and claude.ai sessions (user turns, assistant text, reasoning, tool calls with their full input and output) using SQLite FTS5 MATCH syntax (porter unicode61 tokenizer; quoted phrases, AND, OR, NOT, prefix*; quote terms containing '-', '.', '/' or ':'). Lower scores rank better. Filter by sessionIds, fromDate, toDate, directory, source (opencode|claude|archive|web|claude-memory|web-memory|shell/zsh), role (user|assistant|system|tool) or kinds (text|reasoning|tool|error|synthetic|compaction|summary = claude.ai's own conversation summary|memory = a version of a memory file|shell = a command typed in zsh). Then use sessions_read with sessionId and seq to read the surrounding turns. Hits from your own session that are still in your context (since its last compaction) are left out, skippedOwn counts them; what was compacted away stays searchable. Hits in turns run right after a safeguards flag are left out too (skippedFlagged counts them): they get the session reading them flagged.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "FTS5 MATCH expression"
+        },
+        "sessionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "user",
+            "assistant",
+            "system",
+            "tool"
+          ]
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text",
+              "reasoning",
+              "tool",
+              "error",
+              "synthetic",
+              "compaction",
+              "summary",
+              "memory",
+              "shell"
+            ]
+          }
+        },
+        "fromDate": {
+          "type": "string",
+          "description": "inclusive lower bound, YYYY/MM/DD[ HH:MM] prefix comparison (local time)"
+        },
+        "toDate": {
+          "type": "string",
+          "description": "inclusive upper bound, YYYY/MM/DD[ HH:MM] prefix comparison (local time)"
+        },
+        "directory": {
+          "type": "string",
+          "description": "substring of the session's working directory, e.g. a project name"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "opencode",
+            "claude",
+            "archive",
+            "web",
+            "claude-memory",
+            "web-memory",
+            "shell/zsh"
+          ],
+          "description": "opencode, claude (live Claude Code transcripts), archive (older Claude Code conversations from backups; agent 'prompt-history' = only the user's prompts survived), web (claude.ai chats from the data export, directory 'claude.ai'), claude-memory (Claude Code auto-memory files, one session per file, one turn per version, '[deleted]' when removed; agent = memory type), web-memory (claude.ai's memory, one turn per export that changed it) or shell/zsh (commands the user typed in zsh, one session per day, cwd and exit code under the command where known, credentials redacted; needs this filter, they rarely rank next to session text)"
+        },
+        "includeSubagents": {
+          "type": "boolean",
+          "description": "also include subagent (child) sessions; default false"
+        },
+        "includeCurrentSession": {
+          "type": "boolean",
+          "description": "default false: the turns of your own session that are still in your context (since its last compaction) are left out"
+        },
+        "includeFlagged": {
+          "type": "boolean",
+          "description": "default false: the turns that ran right after a safeguards flag are left out (the flag, and the run that continued the thread on another model, up to the user's next message): they repeat what got flagged and get the session reading them flagged too. Only when the user asks for exactly those turns"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sessions_read",
+    "description": "Read verbatim turns of one past session from the raw session log (each turn includes model when known). fromSeq/toSeq are 0-based turn indices (inclusive) - read a window around a search hit, e.g. seq-5..seq+10. kinds filters turn kinds (e.g. ['text'] to skip tool noise). In your own session it stops where your context begins (skippedOwn.fromSeq). Turns run right after a safeguards flag are skipped: skippedFlagged.windows (fromSeq up to before toSeq, null = to the end).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string"
+        },
+        "fromSeq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toSeq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text",
+              "reasoning",
+              "tool",
+              "error",
+              "synthetic",
+              "compaction",
+              "summary",
+              "memory",
+              "shell"
+            ]
+          }
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeCurrentSession": {
+          "type": "boolean",
+          "description": "default false: the turns of your own session that are still in your context (since its last compaction) are left out"
+        },
+        "includeFlagged": {
+          "type": "boolean",
+          "description": "default false: the turns that ran right after a safeguards flag are left out (the flag, and the run that continued the thread on another model, up to the user's next message): they repeat what got flagged and get the session reading them flagged too. Only when the user asks for exactly those turns"
+        }
+      },
+      "required": [
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "sessions_query",
+    "description": "Run one read-only SQLite SELECT/WITH over the raw session log index. Tables: sessions(session_id, source, session_index, date, ts, updated_ts, title, directory, agent, parent_id, turn_count, preview) and turns(id, session_id, source, session_index, seq, msg_seq, msg_id, ts, date, role, kind, tool, call_id, content, model); turns.model is the model that answered (opencode 'provider/id' e.g. 'zai-coding-plan/glm-5.3-flash', Claude Code model id on claude/archive; exact on assistant turns, inferred from the nearest reply in the session on user/system turns, NULL where no log has it: web, prompt-history-only archive, memories, shell); source is 'opencode', 'claude', 'archive' (older Claude Code conversations from backups, agent 'prompt-history' = user prompts only) 'web' (claude.ai chats from the data export), 'claude-memory' (Claude Code auto-memory files: session per file, turn per version, kind 'memory') 'web-memory' (claude.ai's memory, turn per changed export) or 'shell/zsh' (commands the user typed, session per day, kind 'shell'); FTS5 table turns_fts(content) with rowid = turns.id. date is local 'YYYY/MM/DD HH:MM', ts is epoch ms. Good for counting, chronological scans, date ranges, model usage (WHERE model = ...), LIKE/GLOB, or which tools ran with what input. turns and sessions leave out your own session's turns that are still in your context (skippedOwn) and the turns run right after a safeguards flag (skippedFlagged; windows in flagged(session_id, from_seq, to_seq), to_seq = first turn after, NULL = to the end); main.turns and main.sessions hold everything.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string"
+        },
+        "includeCurrentSession": {
+          "type": "boolean",
+          "description": "default false: the turns of your own session that are still in your context (since its last compaction) are left out"
+        },
+        "includeFlagged": {
+          "type": "boolean",
+          "description": "default false: the turns that ran right after a safeguards flag are left out (the flag, and the run that continued the thread on another model, up to the user's next message): they repeat what got flagged and get the session reading them flagged too. Only when the user asks for exactly those turns"
+        }
+      },
+      "required": [
+        "sql"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    }
+  }
+]

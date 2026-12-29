@@ -1,0 +1,33 @@
+[package]
+name = "tardigrade-rs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Raw-log agent memory: the sessions_* tools of opencode-tardigrade over the same FTS5 index, in Rust"
+
+[[bin]]
+name = "tardigrade"
+path = "src/main.rs"
+
+[dependencies]
+aho-corasick = "1.1"
+libc = "0.2"
+memchr = "2.8"
+regex = "1.13"
+rusqlite = { version = "0.44", default-features = false, features = ["bundled", "cache", "functions"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# compiling SQLite optimized takes minutes, the tests don't need it
+[profile.dev.package.libsqlite3-sys]
+opt-level = 0

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Builds the binary and puts it where Claude Code and opencode start it from: bin/install [path]
+# Not straight from target/, a build there must not change what every new session starts. Running servers keep the file
+# they were started from until their session ends.
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+bin="${1:-$HOME/.local/bin/tardigrade}"
+
+(cd "$here" && cargo build --release --locked)
+new="$bin.new"
+install -D -m 755 "$here/target/release/tardigrade" "$new"
+"$new" --version
+
+# on NixOS the binary is linked against the glibc of the moment: keep that one from the garbage collector
+libs="$(ldd "$new" | grep -o '/nix/store/[^/]*' | sort -u || true)"
+if [ -n "$libs" ] && command -v nix-store >/dev/null; then
+  roots="${XDG_DATA_HOME:-$HOME/.local/share}/opencode-tardigrade/libs"
+  mkdir -p "$roots"
+  # shellcheck disable=SC2086
+  nix-store --realise --add-root "$roots/tardigrade" $libs >/dev/null
+fi
+mv "$new" "$bin"
+echo "installed $bin"

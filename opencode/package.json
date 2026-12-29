@@ -1,0 +1,10 @@
+{
+  "name": "tardigrade-opencode",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenCode plugin: the sessions_* tools of tardigrade-rs, raw-log memory over every past opencode and Claude Code session",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT"
+}
