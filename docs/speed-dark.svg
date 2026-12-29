@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 746" width="760" height="746" role="img" aria-label="Time per call and per job, TypeScript and Rust version" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13">
+<rect x="0" y="4" width="12" height="12" rx="3" fill="#338ced"/><text x="18" y="14" fill="#efefef">TypeScript (original)</text><rect x="176" y="4" width="12" height="12" rx="3" fill="#e76624"/><text x="194" y="14" fill="#efefef">Rust</text>
+<text x="0" y="50" fill="#efefef" font-size="15" font-weight="600">What an agent waits for</text>
+<text x="0" y="69" fill="#9c9c9c">ms through the MCP server, median. index of 197,000 turns</text>
+<text x="760" y="69" fill="#9c9c9c" text-anchor="end">faster</text>
+<text x="224" y="111" fill="#efefef" text-anchor="end">server start</text>
+<path d="M236 93h74.7a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-74.7z" fill="#338ced"/>
+<text x="321" y="104" fill="#efefef" font-size="12">16.8 ms</text>
+<path d="M236 108h3.0a3.043829296424452 3.043829296424452 0 0 1 3.043829296424452 3.043829296424452v6.912341407151096a3.043829296424452 3.043829296424452 0 0 1 -3.043829296424452 3.043829296424452h-3.0z" fill="#e76624"/>
+<text x="248" y="119" fill="#efefef" font-size="12">1.3</text>
+<text x="760" y="111" fill="#efefef" text-anchor="end" font-weight="600">13x</text>
+<text x="224" y="157" fill="#efefef" text-anchor="end">first answer in a new session</text>
+<path d="M236 139h402.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-402.0z" fill="#338ced"/>
+<text x="648" y="150" fill="#efefef" font-size="12">86.7 ms</text>
+<path d="M236 154h114.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-114.0z" fill="#e76624"/>
+<text x="360" y="165" fill="#efefef" font-size="12">25.2</text>
+<text x="760" y="157" fill="#efefef" text-anchor="end" font-weight="600">3.4x</text>
+<text x="224" y="203" fill="#efefef" text-anchor="end">call, nothing new in the logs</text>
+<path d="M236 185h80.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-80.8z" fill="#338ced"/>
+<text x="327" y="196" fill="#efefef" font-size="12">18.1 ms</text>
+<path d="M236 200h7.2a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-7.2z" fill="#e76624"/>
+<text x="253" y="211" fill="#efefef" font-size="12">2.4</text>
+<text x="760" y="203" fill="#efefef" text-anchor="end" font-weight="600">7.5x</text>
+<text x="224" y="249" fill="#efefef" text-anchor="end">search</text>
+<path d="M236 231h143.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-143.0z" fill="#338ced"/>
+<text x="389" y="242" fill="#efefef" font-size="12">31.4 ms</text>
+<path d="M236 246h29.7a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-29.7z" fill="#e76624"/>
+<text x="276" y="257" fill="#efefef" font-size="12">7.2</text>
+<text x="760" y="249" fill="#efefef" text-anchor="end" font-weight="600">4.4x</text>
+<text x="224" y="295" fill="#efefef" text-anchor="end">search after a transcript grew</text>
+<path d="M236 277h134.6a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-134.6z" fill="#338ced"/>
+<text x="381" y="288" fill="#efefef" font-size="12">29.6 ms</text>
+<path d="M236 292h10.9a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-10.9z" fill="#e76624"/>
+<text x="257" y="303" fill="#efefef" font-size="12">3.2</text>
+<text x="760" y="295" fill="#efefef" text-anchor="end" font-weight="600">9.3x</text>
+<path d="M235.5 84V314" stroke="#474747"/>
+<text x="0" y="352" fill="#efefef" font-size="15" font-weight="600">Calls agents really made, and a call after a shell command</text>
+<text x="0" y="371" fill="#9c9c9c">ms. 256 searches and 224 SQL queries taken from the logs and repeated</text>
+<text x="760" y="371" fill="#9c9c9c" text-anchor="end">faster</text>
+<text x="224" y="413" fill="#efefef" text-anchor="end">search, median</text>
+<path d="M236 395h28.6a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-28.6z" fill="#338ced"/>
+<text x="275" y="406" fill="#efefef" font-size="12">25.3 ms</text>
+<path d="M236 410h4.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-4.8z" fill="#e76624"/>
+<text x="251" y="421" fill="#efefef" font-size="12">6.8</text>
+<text x="760" y="413" fill="#efefef" text-anchor="end" font-weight="600">3.7x</text>
+<text x="224" y="459" fill="#efefef" text-anchor="end">search, 90th percentile</text>
+<path d="M236 441h44.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-44.0z" fill="#338ced"/>
+<text x="290" y="452" fill="#efefef" font-size="12">37.2 ms</text>
+<path d="M236 456h12.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-12.8z" fill="#e76624"/>
+<text x="259" y="467" fill="#efefef" font-size="12">13.0</text>
+<text x="760" y="459" fill="#efefef" text-anchor="end" font-weight="600">2.9x</text>
+<text x="224" y="505" fill="#efefef" text-anchor="end">SQL query, median</text>
+<path d="M236 487h124.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-124.8z" fill="#338ced"/>
+<text x="371" y="498" fill="#efefef" font-size="12">99.9 ms</text>
+<path d="M236 502h34.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-34.8z" fill="#e76624"/>
+<text x="281" y="513" fill="#efefef" font-size="12">30.1</text>
+<text x="760" y="505" fill="#efefef" text-anchor="end" font-weight="600">3.3x</text>
+<text x="224" y="551" fill="#efefef" text-anchor="end">SQL query, 90th percentile</text>
+<path d="M236 533h250.8a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-250.8z" fill="#338ced"/>
+<text x="497" y="544" fill="#efefef" font-size="12">198 ms</text>
+<path d="M236 548h89.6a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-89.6z" fill="#e76624"/>
+<text x="336" y="559" fill="#efefef" font-size="12">72.6</text>
+<text x="760" y="551" fill="#efefef" text-anchor="end" font-weight="600">2.7x</text>
+<text x="224" y="597" fill="#efefef" text-anchor="end">after a zsh command, median</text>
+<path d="M236 579h402.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-402.0z" fill="#338ced"/>
+<text x="648" y="590" fill="#efefef" font-size="12">315 ms</text>
+<path d="M236 594h65.5a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-65.5z" fill="#e76624"/>
+<text x="312" y="605" fill="#efefef" font-size="12">53.9</text>
+<text x="760" y="597" fill="#efefef" text-anchor="end" font-weight="600">5.8x</text>
+<path d="M235.5 386V616" stroke="#474747"/>
+<text x="0" y="654" fill="#efefef" font-size="15" font-weight="600">Whole index from scratch</text>
+<text x="0" y="673" fill="#9c9c9c">seconds. mostly SQLite writing the full-text index, the same C code in both</text>
+<text x="760" y="673" fill="#9c9c9c" text-anchor="end">faster</text>
+<text x="224" y="715" fill="#efefef" text-anchor="end">all logs</text>
+<path d="M236 697h402.0a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-402.0z" fill="#338ced"/>
+<text x="648" y="708" fill="#efefef" font-size="12">28.1 s</text>
+<path d="M236 712h178.9a4 4 0 0 1 4 4v5a4 4 0 0 1 -4 4h-178.9z" fill="#e76624"/>
+<text x="425" y="723" fill="#efefef" font-size="12">12.7</text>
+<text x="760" y="715" fill="#efefef" text-anchor="end" font-weight="600">2.2x</text>
+<path d="M235.5 688V734" stroke="#474747"/>
+</svg>

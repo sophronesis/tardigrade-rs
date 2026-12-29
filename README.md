@@ -8,6 +8,38 @@ Same index file (schema v5), same four tools (`sessions_list`, `sessions_search`
 
 What the tools do, where the logs are and what the sources mean is in the README of the TypeScript version.
 
+## How much faster
+
+A call 3 to 9 times, building the whole index 2 times.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/speed-dark.svg">
+  <img src="docs/speed-light.svg" width="760" alt="Bar chart, TypeScript to Rust. Server start 16.8 to 1.3 ms, first answer in a new session 86.7 to 25.2 ms, search 31.4 to 7.2 ms, SQL query 99.9 to 30.1 ms, call after a zsh command 315 to 53.9 ms, whole index from scratch 28.1 to 12.7 s">
+</picture>
+
+On a copy of real logs (196,819 turns, 4,687 sessions, 494 MB index), Ryzen 9 7940HS laptop, bun 1.4.5. Both MCP
+servers are driven over stdin/stdout like Claude Code does it. Medians of 3 rounds, the calls from real sessions ran
+once per version. `compare/bench.ts` does the same with your logs, `compare/charts.ts` draws the chart from its
+numbers ([docs/bench.json](docs/bench.json)).
+
+| | TypeScript | Rust | faster |
+|---|---:|---:|---:|
+| server start | 16.8 ms | 1.3 ms | 13x |
+| first answer in a new session | 86.7 ms | 25.2 ms | 3.4x |
+| call, nothing new in the logs | 18.1 ms | 2.4 ms | 7.5x |
+| search | 31.4 ms | 7.2 ms | 4.4x |
+| search right after a transcript grew | 29.6 ms | 3.2 ms | 9.3x |
+| call after a zsh command | 315 ms | 53.9 ms | 5.8x |
+| 256 searches from real sessions, median | 25.3 ms | 6.8 ms | 3.7x |
+| the same, 90th percentile | 37.2 ms | 13.0 ms | 2.9x |
+| 224 SQL queries from real sessions, median | 99.9 ms | 30.1 ms | 3.3x |
+| the same, 90th percentile | 198 ms | 72.6 ms | 2.7x |
+| whole index from scratch | 28.1 s | 12.7 s | 2.2x |
+| private memory of an MCP server | 28.6 MB | 4.7 MB | |
+
+An agent's turn takes many seconds, so most of this does not show in it. What does: right after a shell command, when
+the whole zsh history is read again, and in opencode, which stands still while the TypeScript plugin works.
+
 ## What the tools leave out
 
 An answer says when something was left out:
@@ -18,7 +50,7 @@ An answer says when something was left out:
   them flagged too (`skippedFlagged`). `includeFlagged: true` brings them back
 
 The TypeScript version does the same since its commits of 2026-12-29, which are not on GitHub yet. That is the state
-all comparisons here are about.
+all numbers and comparisons here are about.
 
 ## Where the time went
 
@@ -91,6 +123,7 @@ bun compare/replay.ts index.sqlite calls.jsonl   # the same tool calls on both: 
 bun compare/redact.ts 100000 1 [history file]    # the credential rules on made-up and real commands
 bun compare/plugin.ts copy.sqlite calls.jsonl    # both opencode plugins: tools, system block, answers
 bun compare/grow.ts new-dir 1 200                # 200 random steps of growing, cut, moved and deleted logs, seed 1
+bun compare/bench.ts new-dir 3 calls.jsonl       # how long both take, 3 rounds. The calls are optional
 ```
 
 State on 2026-12-29: a full build equal in every row and column, 644 real calls with equal answers (with and
